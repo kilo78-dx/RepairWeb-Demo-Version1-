@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="../firebase.js"></script>
+  <script type="module" src="admin.js"></script>
+  <script type="module" src="repairs.js"></script>
+</head>
+<body>
+
+  <div class="admin-container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+      <h2 style="margin:0">แดชบอร์ดผู้ดูแลระบบ</h2>
+      <button class="btn btn-primary" onclick="window.location.href='add_student.html'">+ เพิ่มนักศึกษา</button>
+    </div>
+
+    <div class="card">
+      <h3>รายชื่อนักศึกษา</h3>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+        <input id="studentSearch" type="text" placeholder="ค้นหารหัสหรือชื่อนักศึกษา" style="flex:1;padding:8px;border-radius:8px;border:1px solid #d1d5db">
+        <button id="clearStudentSearch" class="btn">ล้าง</button>
+      </div>
+      <table id="studentTable" class="table">
+        <thead>
+          <tr>
+            <th>รหัสนักศึกษา</th>
+            <th>ชื่อ</th>
+            <th>ห้อง</th>
+            <th>เบอร์</th>
+            <th>จัดการ</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>รายการแจ้งซ่อม <span id="newRepairsCount" class="muted" style="font-size:13px;margin-left:8px"></span></h3>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+        <label style="margin:0;white-space:nowrap">กรองประเภท:</label>
+        <select id="repairsCategory" style="padding:8px;border-radius:8px;border:1px solid #d1d5db">
+          <option value="all">ทั้งหมด</option>
+          <option value="ไฟฟ้า">ไฟฟ้า</option>
+          <option value="ประปา">ประปา</option>
+          <option value="เฟอร์นิเจอร์">เฟอร์นิเจอร์</option>
+          <option value="อินเทอร์เน็ต">อินเทอร์เน็ต</option>
+          <option value="อื่นๆ">อื่นๆ</option>
+        </select>
+        <button id="clearRepairsFilter" class="btn">ล้าง</button>
+      </div>
+      <table id="repairsTable" class="table">
+        <thead>
+          <tr>
+            <th>หมายเลข</th>
+            <th>ผู้แจ้ง (รหัส)</th>
+            <th>ห้อง</th>
+            <th>ประเภท</th>
+            <th>เบอร์</th>
+            <th>เวลาที่สะดวก</th>
+            <th>แจ้งด่วน</th>
+            <th>รายละเอียด</th>
+            <th>รูปภาพ</th>
+            <th>สถานะ</th>
+            <th>เวลา</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>

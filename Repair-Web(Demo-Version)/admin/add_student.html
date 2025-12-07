@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เพิ่มนักศึกษา</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="../firebase.js"></script>
+  <script type="module" src="admin.js"></script>
+</head>
+
+<body>
+
+  <div class="admin-container">
+    <div class="center-screen">
+      <div class="card" style="max-width:720px; width:100%">
+      <h3>เพิ่มนักศึกษาใหม่</h3>
+
+      <label>รหัสนักศึกษา</label>
+      <input type="text" id="studentId" placeholder="รหัสนักศึกษา">
+
+      <label>ชื่อ - นามสกุล</label>
+      <input type="text" id="name" placeholder="ชื่อ - นามสกุล">
+
+      <label>ห้องพัก</label>
+      <input type="text" id="room" placeholder="ห้องพัก เช่น A-203">
+
+      <label>เบอร์โทร</label>
+      <input type="text" id="phone" placeholder="เบอร์โทร">
+
+      <label>รหัสผ่านตั้งต้น</label>
+      <input type="password" id="password" placeholder="รหัสผ่านตั้งต้น">
+
+      <div style="display:flex;gap:12px;margin-top:10px;">
+        <button id="btnAdd" class="btn btn-primary">บันทึกข้อมูล</button>
+        <button type="button" class="btn" onclick="window.location.href='dashboard.html'">ยกเลิก</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

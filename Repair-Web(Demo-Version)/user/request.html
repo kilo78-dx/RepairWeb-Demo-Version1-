@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+	<meta charset="UTF-8">
+	<title>แจ้งซ่อม - ระบบซ่อมภายในหอพัก</title>
+	<link rel="stylesheet" href="user.css">
+
+	<script type="module" src="../firebase.js"></script>
+	<script type="module" src="user.js" defer></script>
+</head>
+<body>
+
+	<div class="request-container">
+		<div class="header-row">
+			<h2>แจ้งซ่อม</h2>
+			<button id="logoutBtn" class="logout-btn">ออกจากระบบ</button>
+		</div>
+
+		<div id="userInfo"></div>
+
+		<label for="category">ประเภทปัญหา</label>
+		<select id="category">
+			<option value="ไฟฟ้า">ไฟฟ้า</option>
+			<option value="ประปา">ประปา</option>
+			<option value="เฟอร์นิเจอร์">เฟอร์นิเจอร์</option>
+			<option value="อินเทอร์เน็ต">อินเทอร์เน็ต</option>
+			<option value="อื่นๆ">อื่นๆ</option>
+		</select>
+
+		<label for="room">ห้อง / ตำแหน่ง:</label>
+		<input type="text" id="room" placeholder="เช่น 4/102" />
+
+		<label for="phone">เบอร์ติดต่อ (ถ้ามี):</label>
+		<input type="text" id="phone" placeholder="081-xxx-xxxx" />
+
+		<label for="preferredTime">เวลาที่สะดวกให้มาตรวจสอบ:</label>
+		<input type="datetime-local" id="preferredTime" />
+
+		<label for="urgent">
+			<input type="checkbox" id="urgent" /> แจ้งด่วน
+		</label>
+
+		<label for="description">รายละเอียดปัญหา:</label>
+		<textarea id="description" rows="5" placeholder="อธิบายปัญหาที่พบ"></textarea>
+
+		<label for="photo">รูปภาพ (ถ้ามี) - สามารถแนบได้หลายรูป:</label>
+		<input type="file" id="photo" accept="image/*" multiple>
+
+		<button id="submitBtn">ส่งคำร้องแจ้งซ่อม</button>
+	</div>
+
+</body>
+</html>
